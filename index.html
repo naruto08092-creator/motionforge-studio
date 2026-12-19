@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MotionForge Studio — Full HD Cinematic Product Clips From One Photo</title>
+<meta name="description" content="Turn one product photo into a Full HD 1080p cinematic studio clip. Choose the camera move, duration, resolution and frame, see the full price first, then render with your own MartLLM balance.">
+<meta property="og:title" content="MotionForge Studio">
+<meta property="og:description" content="One photo in. A Full HD studio clip out. Full price shown before you render.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://motionforge.duckdns.org/">
+<meta property="og:image" content="https://motionforge.duckdns.org/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MotionForge Studio">
+<meta name="twitter:description" content="One photo in. A Full HD studio clip out. Full price shown before you render.">
+<meta name="twitter:image" content="https://motionforge.duckdns.org/share.jpg">
+<meta name="theme-color" content="#0b0d10">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MotionForge Studio","url":"https://motionforge.duckdns.org/","applicationCategory":"MultimediaApplication","operatingSystem":"Web","description":"Turn one product photo into a cinematic studio clip. Full price shown before you render; renders bill your own MartLLM balance plus a 20% studio fee."}</script>
+<link rel="canonical" href="https://motionforge.duckdns.org/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src https:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d10'/%3E%3Cpath d='M18 44 L32 16 L46 44 L38 44 L32 30 L26 44 Z' fill='%23e8b34b'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0b0d10; --bg2:#101318; --panel:#14181f; --panel2:#191e27;
+  --line:#262d38; --line2:#333c4a;
+  --ink:#f4f1ea; --muted:#a7adb8; --faint:#767e8c;
+  --gold:#e8b34b; --gold2:#f5cf7d; --copper:#d97b4f;
+  --teal:#3ec6b8; --red:#ff6b5e; --green:#57d38c;
+  --radius:18px; --radius-sm:12px; --ease-expo:cubic-bezier(.16,1,.3,1); --ease-spring:cubic-bezier(.34,1.4,.4,1);
+  --shadow:0 24px 60px rgba(0,0,0,.5);
+  --font:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 520px at 85% -10%,rgba(232,179,75,.13),transparent 60%),
+    radial-gradient(760px 520px at -10% 22%,rgba(62,198,184,.09),transparent 60%),
+    radial-gradient(1000px 700px at 50% 115%,rgba(217,123,79,.08),transparent 60%);}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");}
+::selection{background:var(--gold);color:#171207}
+a{color:var(--gold2)}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1220px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(11,13,16,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:18px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(145deg,#1c212b,#0e1116);border:1px solid var(--line2);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 20px rgba(0,0,0,.45)}
+.logo-name{font-weight:800;letter-spacing:.14em;font-size:15px;text-transform:uppercase}
+.logo-name span{color:var(--gold)}
+.logo-sub{display:block;font-size:10px;letter-spacing:.34em;color:var(--faint);font-weight:600;text-transform:uppercase;margin-top:1px}
+nav.main{margin-left:auto;display:flex;gap:26px;align-items:center}
+nav.main a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}
+nav.main a:hover{color:var(--ink)}
+.conn{display:flex;align-items:center;gap:10px;margin-left:8px}
+.conn-state{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:#4a5261;box-shadow:0 0 0 3px rgba(255,255,255,.04)}
+.dot.on{background:var(--green);box-shadow:0 0 12px rgba(87,211,140,.8)}
+.reveal{transition:opacity .9s var(--ease-expo),transform .9s var(--ease-expo);transition-delay:var(--d,0s)}
+.reveal.pre{opacity:0;transform:translateY(26px) scale(.992)}
+.reveal.in{opacity:1;transform:none}
+.demo-shell{position:relative;border:1px solid var(--line2);border-radius:22px;overflow:hidden;background:#07090c;box-shadow:var(--shadow)}
+.demo-shell video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#07090c}
+.demo-badge{position:absolute;top:16px;right:16px;z-index:2;background:rgba(7,9,12,.78);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.demo-badge b{color:var(--gold2)}
+.demo-caption{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:14px;color:var(--faint);font-size:13.5px}
+.seg button small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.75;margin-top:1px}
+.payload-warn{display:none;margin-top:12px;border:1px solid rgba(232,179,75,.5);background:rgba(232,179,75,.08);color:#f3dfae;border-radius:var(--radius-sm);padding:12px 15px;font-size:13.5px}
+.payload-warn.show{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);
+  padding:12px 22px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;transition:transform .45s var(--ease-spring),box-shadow .3s var(--ease-expo),background .25s,border-color .25s}
+.btn:hover{transform:translateY(-1px);border-color:#46536a}
+.btn:active{transform:translateY(0)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.btn-gold{background:linear-gradient(160deg,var(--gold2),var(--gold) 55%,#c98f2e);color:#1d1403;border-color:#a97c26;box-shadow:0 12px 30px rgba(232,179,75,.28),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-gold:hover{box-shadow:0 16px 38px rgba(232,179,75,.38),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-ghost{background:transparent}
+.btn-sm{padding:8px 16px;font-size:13.5px}
+.btn-lg{padding:16px 32px;font-size:16.5px}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 30px;display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+h1{font-size:clamp(42px,5.6vw,72px);line-height:1.02;letter-spacing:-.02em;font-weight:850;margin:20px 0 20px}
+h1 .serif{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold2);letter-spacing:-.01em}
+.lede{font-size:18.5px;color:var(--muted);max-width:34em}
+.lede b{color:var(--ink)}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 26px}
+.hero-points{display:flex;gap:26px;flex-wrap:wrap;color:var(--muted);font-size:14px;font-weight:600}
+.hero-points span{display:flex;align-items:center;gap:8px}
+.hero-points svg{flex:none}
+.price-chip{margin-top:30px;display:inline-flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 18px}
+.price-chip .big{font-size:22px;font-weight:850;color:var(--gold2);white-space:nowrap}
+.price-chip .small{font-size:12.5px;color:var(--faint);line-height:1.35;max-width:21em}
+
+/* 3D stage */
+.stage{position:relative;height:560px;perspective:1200px;overflow:clip}
+.stage-glow{position:absolute;inset:8% 4% 16%;background:radial-gradient(closest-side,rgba(232,179,75,.2),rgba(217,123,79,.07) 55%,transparent 75%);filter:blur(6px)}
+.ring{position:absolute;left:50%;top:50%;border:1px solid rgba(232,179,75,.28);border-radius:50%;transform:translate(-50%,-50%) rotateX(74deg)}
+.ring.r1{width:460px;height:460px}
+.ring.r2{width:560px;height:560px;border-color:rgba(255,255,255,.09)}
+.ring.r3{width:360px;height:360px;border-color:rgba(62,198,184,.22)}
+.pedestal{position:absolute;left:50%;bottom:52px;width:330px;height:54px;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(4px)}
+.carousel{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s var(--ease-expo);will-change:transform}
+.orbit{position:absolute;left:50%;top:46%;width:0;height:0;transform-style:preserve-3d;animation:orbit 26s linear infinite}
+@keyframes orbit{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+.card3d{position:absolute;left:-118px;top:-168px;width:236px;height:336px;border-radius:22px;overflow:hidden;
+  background:linear-gradient(165deg,#232a36,#12161e 60%,#0d1015);border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 40px 80px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.14);backface-visibility:hidden}
+.card3d.c1{transform:rotateY(0deg) translateZ(252px)}
+.card3d.c2{transform:rotateY(120deg) translateZ(252px)}
+.card3d.c3{transform:rotateY(240deg) translateZ(252px)}
+.card3d .art{height:252px;display:grid;place-items:center;position:relative;overflow:hidden}
+.card3d .art::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 48%,transparent 62%);transform:translateX(-70%);animation:sheen 5.5s ease-in-out infinite}
+@keyframes sheen{0%,55%{transform:translateX(-75%)}85%,100%{transform:translateX(75%)}}
+.card3d .meta{padding:14px 18px 16px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;gap:14px}
+.card3d .meta b{font-size:14px;letter-spacing:.01em;white-space:nowrap}
+.card3d .meta span{font-size:10.5px;letter-spacing:.18em;color:var(--gold);font-weight:800;text-transform:uppercase;white-space:nowrap}
+.art-watch{background:radial-gradient(320px 240px at 50% 30%,#3a2f1c,#171a20 70%)}
+.art-perfume{background:radial-gradient(320px 240px at 50% 30%,#17302c,#14181f 70%)}
+.art-headphones{background:radial-gradient(320px 240px at 50% 30%,#33231c,#15181f 70%)}
+.chip-float{position:absolute;z-index:3;background:rgba(20,24,31,.88);border:1px solid var(--line2);border-radius:999px;
+  padding:8px 15px;font-size:12.5px;font-weight:700;letter-spacing:.04em;box-shadow:0 16px 36px rgba(0,0,0,.5);backdrop-filter:blur(8px);
+  animation:floaty 6s ease-in-out infinite}
+.chip-float b{color:var(--gold2)}
+.chip-float.f1{top:36px;left:2%}
+.chip-float.f2{top:120px;right:0;animation-delay:-2s}
+.chip-float.f3{bottom:96px;left:0;animation-delay:-4s}
+.chip-float.f4{bottom:34px;right:6%;animation-delay:-1s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.stage-caption{text-align:center;color:var(--faint);font-size:13px;margin-top:6px;letter-spacing:.06em}
+
+/* marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:44px 0 0;padding:16px 0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:52px;width:max-content;animation:scroll 34s linear infinite}
+.marquee-track span{font-size:13px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.marquee-track span b{color:var(--gold);font-weight:800}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:76px 0 8px}
+.sec-head{max-width:720px;margin-bottom:38px}
+.sec-head h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.02em;line-height:1.08;font-weight:850;margin:16px 0 14px}
+.sec-head h2 .serif{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold2)}
+.sec-head p{color:var(--muted);font-size:17px}
+
+/* studio */
+.studio{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+.panel{background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.panel h3{font-size:13px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin:26px 0 14px;display:flex;align-items:center;gap:12px}
+.panel h3:first-child{margin-top:0}
+.panel h3 .step{width:24px;height:24px;border-radius:50%;background:var(--gold);color:#1d1403;display:grid;place-items:center;font-size:12.5px;letter-spacing:0;flex:none}
+.dropzone{border:1.6px dashed var(--line2);border-radius:var(--radius-sm);padding:30px 20px;text-align:center;transition:border-color .2s,background .2s;cursor:pointer;background:rgba(255,255,255,.015)}
+.dropzone:hover,.dropzone.drag{border-color:var(--gold);background:rgba(232,179,75,.05)}
+.dropzone .dz-title{font-weight:800;font-size:16.5px;margin:12px 0 4px}
+.dropzone .dz-sub{color:var(--faint);font-size:13.5px}
+.dropzone input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.file-row{display:none;align-items:center;gap:14px;margin-top:14px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 14px}
+.file-row.show{display:flex}
+.file-row img{width:46px;height:46px;object-fit:cover;border-radius:9px;border:1px solid var(--line2)}
+.file-row .fname{font-weight:700;font-size:14px;word-break:break-all}
+.file-row .fmeta{color:var(--faint);font-size:12.5px}
+.file-row button{margin-left:auto}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.preset{border:1px solid var(--line);background:var(--bg2);border-radius:var(--radius-sm);padding:14px 10px 12px;text-align:center;color:var(--muted);transition:border-color .3s var(--ease-expo),background .3s,color .3s,transform .5s var(--ease-spring)}
+.preset:hover{transform:translateY(-2px);color:var(--ink)}
+.preset[aria-pressed="true"]{border-color:var(--gold);background:rgba(232,179,75,.09);color:var(--ink);box-shadow:0 10px 26px rgba(232,179,75,.14)}
+.preset svg{display:block;margin:0 auto 8px}
+.preset .p-name{font-size:12.5px;font-weight:800;line-height:1.25}
+.preset .p-tag{font-size:10.5px;color:var(--faint);letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-top:3px}
+label.field{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px}
+textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--ink);
+  padding:14px 16px;font-family:inherit;font-size:15px;line-height:1.55;resize:vertical;min-height:104px}
+textarea:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(232,179,75,.16)}
+.hint{font-size:12.5px;color:var(--faint);margin-top:7px}
+.controls-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{flex:1;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:13.5px;padding:9px 6px;border-radius:999px;white-space:nowrap;transition:background .18s,color .18s}
+.seg button[aria-pressed="true"]{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#1d1403;box-shadow:0 6px 16px rgba(232,179,75,.3)}
+input[type=range]{width:100%;accent-color:var(--gold);height:34px;cursor:pointer}
+.range-row{display:flex;align-items:center;gap:16px}
+.range-val{font-size:21px;font-weight:850;color:var(--gold2);min-width:74px;text-align:right}
+.range-val small{font-size:12px;color:var(--faint);font-weight:700}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px}
+.switch-row .sw-text b{display:block;font-size:14.5px}
+.switch-row .sw-text span{font-size:12.5px;color:var(--faint)}
+.switch{position:relative;width:56px;height:32px;flex:none}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+.switch .track{position:absolute;inset:0;background:#2a313d;border-radius:999px;transition:background .2s;pointer-events:none}
+.switch .track::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#cfd5df;transition:transform .2s,background .2s}
+.switch input:checked + .track{background:var(--gold)}
+.switch input:checked + .track::after{transform:translateX(24px);background:#1d1403}
+.switch input:focus-visible + .track{outline:2px solid var(--gold);outline-offset:2px}
+
+/* estimator */
+.estimator{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px}
+.est-rows{display:grid;gap:8px;font-size:14.5px}
+.est-rows .row{display:flex;justify-content:space-between;gap:16px;color:var(--muted)}
+.est-rows .row b{color:var(--ink);font-variant-numeric:tabular-nums}
+.est-total{border-top:1px dashed var(--line2);margin-top:12px;padding-top:14px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.est-total .t-label{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.est-total .t-price{font-size:34px;font-weight:850;color:var(--gold2);font-variant-numeric:tabular-nums;line-height:1}
+.est-note{font-size:12.5px;color:var(--faint);margin-top:9px}
+.quote-result{display:none;margin-top:14px;border:1px solid rgba(87,211,140,.4);background:rgba(87,211,140,.07);border-radius:var(--radius-sm);padding:13px 16px;font-size:14.5px}
+.quote-result.show{display:block}
+.quote-result b{color:var(--green)}
+.actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.actions .btn-gold{flex:1;min-width:200px}
+.notice{display:none;margin-top:16px;border-radius:var(--radius-sm);padding:14px 16px;font-size:14.5px;border:1px solid var(--line2);background:var(--bg2);color:var(--muted)}
+.notice.show{display:block}
+.notice.ok{border-color:rgba(87,211,140,.45);color:#c9f2d8;background:rgba(87,211,140,.07)}
+.notice.err{border-color:rgba(255,107,94,.45);color:#ffd9d4;background:rgba(255,107,94,.07)}
+
+/* preview */
+.preview-panel{position:sticky;top:92px}
+.frame{position:relative;margin:0 auto;background:#07090c;border:1px solid var(--line2);border-radius:16px;overflow:hidden;
+  box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.04);transition:aspect-ratio .35s ease,max-width .35s ease;width:100%}
+.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.frame .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:26px;color:var(--faint)}
+.frame .empty .e-title{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--muted);margin-bottom:8px}
+.frame .corner{position:absolute;width:22px;height:22px;border-color:rgba(232,179,75,.85);border-style:solid;z-index:3;pointer-events:none}
+.corner.tl{top:12px;left:12px;border-width:2px 0 0 2px;border-top-left-radius:6px}
+.corner.tr{top:12px;right:12px;border-width:2px 2px 0 0;border-top-right-radius:6px}
+.corner.bl{bottom:12px;left:12px;border-width:0 0 2px 2px;border-bottom-left-radius:6px}
+.corner.br{bottom:12px;right:12px;border-width:0 2px 2px 0;border-bottom-right-radius:6px}
+.frame .rec{position:absolute;top:14px;right:14px;z-index:3;display:none;align-items:center;gap:8px;
+  background:rgba(7,9,12,.72);border:1px solid rgba(255,255,255,.16);padding:6px 14px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+.frame .rec.show{display:flex}
+.rec .pulse{width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,107,94,.55)}50%{opacity:.55;box-shadow:0 0 0 7px rgba(255,107,94,0)}}
+.frame .frame-tag{position:absolute;left:14px;top:14px;z-index:3;background:rgba(7,9,12,.72);border:1px solid rgba(255,255,255,.14);
+  padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;color:#e9e4d8}
+.render-status{margin-top:18px;display:none}
+.render-status.show{display:block}
+.progress{height:10px;border-radius:999px;background:#222833;overflow:hidden;border:1px solid var(--line)}
+.progress .bar{height:100%;width:4%;border-radius:999px;background:linear-gradient(90deg,var(--copper),var(--gold),var(--gold2));transition:width .8s ease;position:relative}
+.progress .bar::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);animation:sheen 1.6s linear infinite}
+.status-line{display:flex;justify-content:space-between;gap:14px;margin-top:10px;font-size:13.5px;color:var(--muted);font-weight:600}
+.status-line b{color:var(--ink)}
+.result-actions{display:none;gap:12px;margin-top:18px;flex-wrap:wrap}
+.result-actions.show{display:flex}
+.crop-tools{display:none;margin-top:14px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 16px}
+.crop-tools.show{display:block}
+.crop-tools .ct-row{display:flex;align-items:center;gap:14px}
+.crop-tools label{font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.crop-tools input[type=range]{flex:1}
+.crop-tools .ct-hint{font-size:12.5px;color:var(--faint);margin-top:6px}
+#frameImg{cursor:grab;touch-action:none}
+#frameImg:active{cursor:grabbing}
+.history{margin-top:24px}
+.history h4{font-size:12px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+.history-empty{color:var(--faint);font-size:14px}
+.hist-item{display:flex;gap:14px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:10px}
+.hist-item img{width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--line2)}
+.hist-item .h-main{flex:1;min-width:0}
+.hist-item .h-title{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-item .h-meta{font-size:12.5px;color:var(--faint)}
+.hist-item a{font-weight:800;font-size:13.5px;text-decoration:none;white-space:nowrap}
+
+/* steps + faq */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step-card{background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:28px;position:relative;overflow:hidden}
+.step-card .num{font-family:var(--serif);font-style:italic;font-size:56px;color:rgba(232,179,75,.28);line-height:1;font-weight:500}
+.step-card h3{font-size:19px;margin:14px 0 9px;letter-spacing:-.01em}
+.step-card p{color:var(--muted);font-size:15px}
+.faq{display:grid;gap:12px;max-width:860px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px 22px}
+summary{font-weight:800;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:22px;font-weight:400;flex:none}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:12px;font-size:15px}
+footer{margin-top:90px;border-top:1px solid var(--line);padding:36px 0 46px;color:var(--faint);font-size:13.5px}
+.footer-in{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+footer .f-brand{max-width:420px}
+footer b{color:var(--muted)}
+
+/* connect box + modal */
+.paste-box{display:none;margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px}
+.paste-box.show{display:block}
+.paste-box p{color:var(--muted);font-size:14px;margin-bottom:12px}
+.paste-row{display:flex;gap:10px;flex-wrap:wrap}
+.paste-row input{flex:1;min-width:220px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;color:var(--ink);padding:12px 18px;font-family:inherit;font-size:14.5px}
+.paste-row input:focus{border-color:var(--gold);outline:none}
+.modal-back{position:fixed;inset:0;background:rgba(5,6,8,.78);backdrop-filter:blur(6px);z-index:80;display:none;place-items:center;padding:20px}
+.modal-back.show{display:grid}
+.modal{background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:20px;max-width:480px;width:100%;padding:30px;box-shadow:var(--shadow)}
+.modal h3{font-size:23px;letter-spacing:-.01em;margin-bottom:10px}
+.modal p{color:var(--muted);font-size:15px}
+.modal .m-price{font-size:38px;font-weight:850;color:var(--gold2);margin:18px 0 4px}
+.modal .m-sub{font-size:13px;color:var(--faint);margin-bottom:22px}
+.modal .m-actions{display:flex;gap:12px;flex-wrap:wrap}
+.modal .m-actions .btn{flex:1}
+
+@media (max-width:1020px){
+  .hero{grid-template-columns:1fr;padding-top:44px}
+  .stage{height:500px;max-width:640px;margin:0 auto;width:100%}
+  .studio{grid-template-columns:1fr}
+  .preview-panel{position:static}
+  .steps{grid-template-columns:1fr}
+  nav.main a{display:none}
+  nav.main a.nav-keep{display:inline}
+}
+@media (max-width:620px){
+  .wrap{padding:0 16px}
+  .presets{grid-template-columns:repeat(2,1fr)}
+  .controls-grid{grid-template-columns:1fr}
+  .stage{height:440px}
+  .card3d{left:-96px;top:-140px;width:192px;height:280px}
+  .card3d .art{height:206px}
+  .card3d.c1{transform:rotateY(0deg) translateZ(196px)}
+  .card3d.c2{transform:rotateY(120deg) translateZ(196px)}
+  .card3d.c3{transform:rotateY(240deg) translateZ(196px)}
+  .ring.r1{width:340px;height:340px}.ring.r2{width:420px;height:420px}.ring.r3{width:270px;height:270px}
+  .chip-float.f2{display:none}
+  .conn-state{display:none}
+  .header-in{gap:10px}
+  .logo-name{font-size:13px;letter-spacing:.1em}
+  .logo-sub{display:none}
+  .logo-mark{width:34px;height:34px}
+  #connectBtn{padding:8px 13px;font-size:12.5px;white-space:nowrap}
+  .header-in{flex-wrap:wrap;padding:11px 0}
+  .conn{margin-left:auto}
+  .price-chip{align-items:flex-start}
+  .price-chip .big{font-size:19px}
+  .panel{padding:20px}
+  .hero-points{gap:16px}
+  section{padding-top:56px}
+}
+@media (pointer:coarse){
+  body::after{display:none}
+  header,.chip-float,.modal-back{backdrop-filter:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .orbit,.marquee-track,.chip-float,.card3d .art::after,.progress .bar::after{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#top" aria-label="MotionForge Studio home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 64 64"><path d="M14 48 L32 14 L50 48 L40 48 L32 31 L24 48 Z" fill="#e8b34b"/></svg>
+      </span>
+      <span><span class="logo-name">Motion<span>Forge</span></span><span class="logo-sub">Studio</span></span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#studio">Studio</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing" class="nav-keep">Pricing</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <div class="conn">
+      <span class="conn-state"><span class="dot" id="connDot"></span><span id="connText">Not connected</span></span>
+      <button class="btn btn-sm btn-ghost" id="disconnectBtn" hidden>Disconnect</button>
+      <button class="btn btn-sm btn-gold" id="connectBtn">Connect MartLLM</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">Cinematic product studio</span>
+        <h1>One photo in.<br>A <span class="serif">studio clip</span> out.</h1>
+        <p class="lede">Drop in a single photo of your product — or yourself — pick a camera move worthy of a launch film, and render a polished <b>Full HD 1080p</b> clip of <b>2 to 45 seconds</b>, with sound, in the frame your channel needs. The full price is on screen <b>before</b> anything renders.</p>
+        <div class="hero-cta">
+          <a class="btn btn-gold btn-lg" href="#studio">Open the studio</a>
+          <a class="btn btn-lg" href="#pricing">See pricing</a>
+        </div>
+        <div class="hero-points">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 L9.5 18 L20 6" stroke="#57d38c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>No subscription</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 L9.5 18 L20 6" stroke="#57d38c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pay per second rendered</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 L9.5 18 L20 6" stroke="#57d38c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Failed renders cost nothing</span>
+        </div>
+        <div class="price-chip">
+          <span class="big">Full HD from $0.18</span>
+          <span class="small">per second at 1080p Full HD, studio fee included. Draft 480p starts near $0.04/sec. Recent low marketplace offer — prices move, so the free quote check confirms the figure before you render.</span>
+        </div>
+        <div class="notice" id="heroNotice" role="status" aria-live="polite"></div>
+        <div class="paste-box" id="pasteBox">
+          <p><b style="color:var(--ink)">Use your own MartLLM key.</b> Paste it here and it stays in this browser tab only — it is never sent to us or stored on a server. Renders are billed to your MartLLM balance at the model price plus the 20% studio fee.</p>
+          <div class="paste-row">
+            <input type="password" id="pasteKey" placeholder="Paste your MartLLM key" autocomplete="off" aria-label="Your MartLLM key">
+            <button class="btn btn-gold" id="pasteSave">Use this key</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="stage" id="stage" aria-hidden="true">
+          <div class="stage-glow"></div>
+          <div class="ring r2"></div><div class="ring r1"></div><div class="ring r3"></div>
+          <div class="pedestal"></div>
+          <div class="carousel" id="carousel">
+            <div class="orbit" id="orbit">
+              <div class="card3d c1">
+                <div class="art art-watch">
+                  <svg width="168" height="210" viewBox="0 0 168 210" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="strap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b2118"/><stop offset=".5" stop-color="#57432c"/><stop offset="1" stop-color="#241b12"/></linearGradient>
+                      <radialGradient id="dial" cx=".38" cy=".32" r=".85"><stop offset="0" stop-color="#3d4657"/><stop offset=".55" stop-color="#161b24"/><stop offset="1" stop-color="#0a0d12"/></radialGradient>
+                      <linearGradient id="case" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5cf7d"/><stop offset=".5" stop-color="#b98a34"/><stop offset="1" stop-color="#e8b34b"/></linearGradient>
+                    </defs>
+                    <rect x="62" y="2" width="44" height="66" rx="10" fill="url(#strap)"/>
+                    <rect x="62" y="142" width="44" height="66" rx="10" fill="url(#strap)"/>
+                    <rect x="70" y="10" width="4" height="50" rx="2" fill="#e8b34b" opacity=".55"/>
+                    <rect x="94" y="10" width="4" height="50" rx="2" fill="#e8b34b" opacity=".55"/>
+                    <rect x="70" y="150" width="4" height="50" rx="2" fill="#e8b34b" opacity=".55"/>
+                    <rect x="94" y="150" width="4" height="50" rx="2" fill="#e8b34b" opacity=".55"/>
+                    <circle cx="84" cy="105" r="56" fill="url(#case)"/>
+                    <circle cx="84" cy="105" r="47" fill="url(#dial)"/>
+                    <g stroke="#e8e2d2" stroke-width="3" stroke-linecap="round">
+                      <line x1="84" y1="64" x2="84" y2="72"/><line x1="84" y1="138" x2="84" y2="146"/>
+                      <line x1="43" y1="105" x2="51" y2="105"/><line x1="117" y1="105" x2="125" y2="105"/>
+                    </g>
+                    <line x1="84" y1="105" x2="84" y2="76" stroke="#f5cf7d" stroke-width="4.5" stroke-linecap="round"/>
+                    <line x1="84" y1="105" x2="104" y2="116" stroke="#f4f1ea" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="84" cy="105" r="5" fill="#e8b34b"/>
+                    <ellipse cx="64" cy="80" rx="26" ry="14" fill="#ffffff" opacity=".13" transform="rotate(-32 64 80)"/>
+                  </svg>
+                </div>
+                <div class="meta"><b>Heritage Chrono</b><span>Orbit Hero</span></div>
+              </div>
+              <div class="card3d c2">
+                <div class="art art-perfume">
+                  <svg width="150" height="210" viewBox="0 0 150 210" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fd8cf" stop-opacity=".55"/><stop offset=".28" stop-color="#e6fff8" stop-opacity=".9"/><stop offset=".55" stop-color="#57a89b" stop-opacity=".75"/><stop offset="1" stop-color="#1d4a43" stop-opacity=".9"/></linearGradient>
+                      <linearGradient id="liquid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5cf7d"/><stop offset="1" stop-color="#c97e2e"/></linearGradient>
+                    </defs>
+                    <rect x="56" y="14" width="38" height="34" rx="6" fill="#14181f" stroke="#3ec6b8" stroke-opacity=".5"/>
+                    <rect x="63" y="48" width="24" height="16" fill="#c9a24d"/>
+                    <path d="M38 82 Q38 64 58 64 L92 64 Q112 64 112 82 L112 186 Q112 198 100 198 L50 198 Q38 198 38 186 Z" fill="url(#glass)"/>
+                    <path d="M44 104 L106 104 L106 186 Q106 192 100 192 L50 192 Q44 192 44 186 Z" fill="url(#liquid)" opacity=".92"/>
+                    <rect x="52" y="122" width="46" height="42" rx="4" fill="#101318" opacity=".92"/>
+                    <text x="75" y="140" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="13" fill="#f5cf7d">Noir</text>
+                    <text x="75" y="155" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" letter-spacing="2.5" fill="#a7adb8">PARFUM</text>
+                    <rect x="47" y="74" width="7" height="112" rx="3.5" fill="#ffffff" opacity=".38"/>
+                  </svg>
+                </div>
+                <div class="meta"><b>Noir Parfum</b><span>Macro Detail</span></div>
+              </div>
+              <div class="card3d c3">
+                <div class="art art-headphones">
+                  <svg width="190" height="200" viewBox="0 0 190 200" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="cup" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a414e"/><stop offset=".55" stop-color="#171c24"/><stop offset="1" stop-color="#0c0f14"/></linearGradient>
+                      <linearGradient id="band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d97b4f"/><stop offset=".5" stop-color="#f0a56e"/><stop offset="1" stop-color="#b85a34"/></linearGradient>
+                    </defs>
+                    <path d="M34 148 L34 104 Q34 34 95 34 Q156 34 156 104 L156 148" fill="none" stroke="url(#band)" stroke-width="15" stroke-linecap="round"/>
+                    <path d="M44 140 L44 106 Q44 48 95 48 Q146 48 146 106 L146 140" fill="none" stroke="#0c0f14" stroke-width="7" stroke-linecap="round" opacity=".65"/>
+                    <rect x="14" y="118" width="42" height="72" rx="19" fill="url(#cup)" stroke="#454f5f"/>
+                    <rect x="134" y="118" width="42" height="72" rx="19" fill="url(#cup)" stroke="#454f5f"/>
+                    <ellipse cx="35" cy="154" rx="11" ry="24" fill="#e8b34b" opacity=".9"/>
+                    <ellipse cx="155" cy="154" rx="11" ry="24" fill="#e8b34b" opacity=".9"/>
+                    <ellipse cx="27" cy="138" rx="5" ry="13" fill="#ffffff" opacity=".35"/>
+                    <ellipse cx="147" cy="138" rx="5" ry="13" fill="#ffffff" opacity=".35"/>
+                  </svg>
+                </div>
+                <div class="meta"><b>Aria Sound</b><span>Turntable 360</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="chip-float f1"><b>9:16</b>&nbsp; vertical ready</div>
+          <div class="chip-float f2">up to <b>45 sec</b> with sound</div>
+          <div class="chip-float f3"><b>1080p Full HD</b>&nbsp; default</div>
+          <div class="chip-float f4">quote first, <b>render second</b></div>
+        </div>
+        <p class="stage-caption">Three studio moves, illustrated. Move your cursor — the stage follows.</p>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <span><b>Turntable 360</b></span><span>Cinematic Push-In</span><span><b>Orbit Hero</b></span><span>Splash &amp; Shine</span>
+        <span><b>Unboxing Reveal</b></span><span>Macro Detail</span><span><b>Handheld Lifestyle</b></span><span>Before-After Sweep</span>
+      </div>
+    </div>
+
+    <section id="demo" aria-label="Studio demo">
+      <div class="sec-head reveal">
+        <span class="eyebrow">The look</span>
+        <h2>Shot like a <span class="serif">launch film.</span></h2>
+        <p>Six seconds, three beats: the hook, the moves, the price. Rendered in Full HD — your clip starts from your own photo, in the frame you choose.</p>
+      </div>
+      <div class="demo-shell reveal">
+        <span class="demo-badge"><b>1080p</b> Full HD · illustrated demo</span>
+        <video id="demoVideo" src="demo.mp4" poster="demo-poster.jpg" width="1920" height="1080" autoplay muted loop playsinline preload="metadata" aria-label="Illustrated MotionForge studio demo loop"></video>
+      </div>
+      <div class="demo-caption"><span>Illustrated demo — studio moves shown with drawn product cards, not customer renders.</span><span>1920 × 1080 · 30 fps</span></div>
+    </section>
+
+    <section id="studio">
+      <div class="sec-head reveal">
+        <span class="eyebrow">The studio</span>
+        <h2>Direct your clip like a <span class="serif">commercial.</span></h2>
+        <p>Four decisions: the photo, the camera move, the frame, the length. The estimator keeps the price in front of you the whole time — and a free quote check runs before any render starts.</p>
+      </div>
+
+      <div class="studio">
+        <div class="panel reveal">
+          <h3><span class="step">1</span> Your photo</h3>
+          <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Upload a product photo">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="#e8b34b" stroke-width="1.7"/><circle cx="9" cy="10" r="1.8" fill="#e8b34b"/><path d="M4 17 L10 12 L14 15 L17 12.5 L20 15" stroke="#a7adb8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div class="dz-title">Drop your photo here, or click to choose</div>
+            <div class="dz-sub">Product, portrait or packaging shot. JPG, PNG or WebP. It is cropped to your frame and sent only to MartLLM for the render.</div>
+            <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" aria-label="Choose a photo file">
+          </div>
+          <div class="payload-warn" id="payloadWarn" role="status"></div>
+          <div class="file-row" id="fileRow">
+            <img id="fileThumb" alt="Your uploaded photo">
+            <div>
+              <div class="fname" id="fileName"></div>
+              <div class="fmeta" id="fileMeta"></div>
+            </div>
+            <button class="btn btn-sm btn-ghost" id="removeFile">Remove</button>
+          </div>
+
+          <h3><span class="step">2</span> Camera move</h3>
+          <div class="presets" id="presets" role="group" aria-label="Camera move presets"></div>
+          <div style="height:16px"></div>
+          <label class="field" for="prompt">Direction notes</label>
+          <textarea id="prompt" maxlength="1200" placeholder="Describe the scene: setting, light, mood, what the product does..."></textarea>
+          <p class="hint">Presets write professional direction for you — edit freely. Mention the setting, the light and the feeling you want.</p>
+
+          <h3><span class="step">3</span> Frame and length</h3>
+          <div class="controls-grid">
+            <div>
+              <label class="field" id="ratioLabel">Frame</label>
+              <div class="seg" id="ratioSeg" role="group" aria-labelledby="ratioLabel"></div>
+            </div>
+            <div>
+              <label class="field" id="resLabel">Resolution</label>
+              <div class="seg" id="resSeg" role="group" aria-labelledby="resLabel"></div>
+            </div>
+          </div>
+          <div style="height:18px"></div>
+          <label class="field" for="duration">Duration</label>
+          <div class="range-row">
+            <input type="range" id="duration" min="2" max="45" step="1" value="10" aria-describedby="durationVal">
+            <div class="range-val" id="durationVal">10 <small>sec</small></div>
+          </div>
+          <div style="height:14px"></div>
+          <div class="switch-row">
+            <div class="sw-text"><b>Sound design</b><span>Music and atmosphere matched to the scene</span></div>
+            <label class="switch">
+              <input type="checkbox" id="audioToggle" checked aria-label="Sound design on or off">
+              <span class="track"></span>
+            </label>
+          </div>
+
+          <h3><span class="step">4</span> Price and render</h3>
+          <div class="estimator">
+            <div class="est-rows">
+              <div class="row"><span id="estModelLabel">Model price · 10 sec at 1080p Full HD</span><b id="estModel">$1.511</b></div>
+              <div class="row"><span>Studio fee · 20%</span><b id="estFee">$0.302</b></div>
+            </div>
+            <div class="est-total">
+              <span class="t-label">Estimated total</span>
+              <span class="t-price" id="estTotal">$1.81</span>
+            </div>
+            <p class="est-note">MartLLM model price + 20% studio fee, billed to your MartLLM balance. Model prices move on the MartLLM marketplace, so this is an estimate — run the free quote check for the current figure before you render. A render that fails costs nothing.</p>
+            <div class="quote-result" id="quoteResult" role="status"></div>
+          </div>
+          <div class="actions">
+            <button class="btn" id="quoteBtn">Free quote check</button>
+            <button class="btn btn-gold" id="generateBtn">Render my clip</button>
+          </div>
+          <div class="notice" id="studioNotice" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="panel preview-panel reveal" style="--d:.12s">
+          <h3><span class="step">◉</span> Preview</h3>
+          <div class="frame" id="frame" style="aspect-ratio:9/16;max-width:380px">
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+            <div class="empty" id="frameEmpty">
+              <div>
+                <div class="e-title">Your stage is empty</div>
+                <div>Add a photo and it appears here, framed exactly as your clip will be.</div>
+              </div>
+            </div>
+            <img id="frameImg" alt="Framed preview of your photo" hidden>
+            <video id="frameVideo" controls playsinline hidden></video>
+            <div class="rec" id="recBadge"><span class="pulse"></span><span id="recText">Rendering</span></div>
+            <div class="frame-tag" id="frameTag">9:16 · 1080p Full HD · 10 sec</div>
+          </div>
+
+          <div class="crop-tools" id="cropTools">
+            <div class="ct-row">
+              <label for="cropZoom">Zoom</label>
+              <input type="range" id="cropZoom" min="100" max="250" step="1" value="100" aria-label="Photo zoom in frame">
+              <button class="btn btn-sm btn-ghost" id="cropReset" type="button">Reset</button>
+            </div>
+            <p class="ct-hint">Drag the photo in the frame to reposition it. The render uses exactly this crop.</p>
+          </div>
+
+          <div class="render-status" id="renderStatus">
+            <div class="progress" role="progressbar" aria-label="Render progress" aria-valuemin="0" aria-valuemax="100" id="progressWrap">
+              <div class="bar" id="progressBar"></div>
+            </div>
+            <div class="status-line"><span>Status: <b id="statusText">Queued</b></span><span id="statusClock">0:00</span></div>
+          </div>
+
+          <div class="result-actions" id="resultActions">
+            <a class="btn btn-gold" id="downloadBtn" href="#" download="motionforge-clip.mp4">Download clip</a>
+            <button class="btn" id="againBtn">Render another</button>
+          </div>
+
+          <div class="history">
+            <h4>This session</h4>
+            <div id="historyList"><p class="history-empty">Finished clips from this visit will line up here.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="sec-head">
+        <span class="eyebrow">How it works</span>
+        <h2>From shelf photo to <span class="serif">screen-ready.</span></h2>
+      </div>
+      <div class="steps">
+        <div class="step-card reveal">
+          <div class="num">01</div>
+          <h3>Bring one strong photo</h3>
+          <p>A clean product shot, a portrait, a packaging flat-lay. The studio crops it to your chosen frame — vertical for Shorts and Reels, wide for a product page hero, square for a feed post.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="num">02</div>
+          <h3>Direct the camera</h3>
+          <p>Eight studio moves, from a slow Turntable 360 to a Splash &amp; Shine reveal. Each preset carries full lighting and motion direction; your notes set the scene, the mood and the story.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="num">03</div>
+          <h3>Quote, render, download</h3>
+          <p>Connect your MartLLM account, run the free quote check, confirm the price breakdown, and render. The finished clip lands in the preview, ready to download and post.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="sec-head">
+        <span class="eyebrow">Pricing</span>
+        <h2>Per second. <span class="serif">Nothing hidden.</span></h2>
+        <p>Every render is the MartLLM model price plus a 20% studio fee, billed to your own MartLLM balance. No subscription, no credits bundle, no charge when a render fails. The per-second figures below are recent low offers checked 18 Dec 2026 and move with the MartLLM marketplace — the free quote check confirms the figure before you commit.</p>
+      </div>
+      <div class="steps">
+        <div class="step-card reveal">
+          <div class="num">480p</div>
+          <h3>Draft · from $0.04 / sec</h3><p style="font-size:12.5px;color:var(--faint);margin:-4px 0 8px">Recent low offer · moves with the marketplace</p>
+          <p>Fast drafts and story placements. A 10-second clip lands near $0.40 with the studio fee included.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="num">720p</div>
+          <h3>HD · from $0.09 / sec</h3><p style="font-size:12.5px;color:var(--faint);margin:-4px 0 8px">Recent low offer · moves with the marketplace</p>
+          <p>The everyday studio standard for vertical social clips. Ten seconds lands near $0.91, fee included.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="num">1080p</div>
+          <h3>Full HD · from $0.18 / sec</h3><p style="font-size:12.5px;color:var(--faint);margin:-4px 0 8px">Recent low offer · moves with the marketplace</p>
+          <p>The studio default. Full-frame finish for product pages and launch posts. Ten seconds lands near $1.81, fee included.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="sec-head">
+        <span class="eyebrow">Questions</span>
+        <h2>Before the <span class="serif">first take.</span></h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>What photo works best?</summary>
+          <p>One clear subject, well lit, filling most of the frame. A plain or uncluttered background gives the camera the cleanest stage. Portraits work too — the subject stays recognisable while the scene moves around them.</p>
+        </details>
+        <details>
+          <summary>How am I charged?</summary>
+          <p>Connect your MartLLM account and set your own spending allowance there. Each render bills your MartLLM balance at the model price plus the 20% studio fee, for the exact seconds and resolution you chose. The free quote check shows the model price, the 20% studio fee and the total first; nothing renders until you confirm.</p>
+        </details>
+        <details>
+          <summary>What if a render fails?</summary>
+          <p>You are not charged. The studio shows the reason MartLLM returned, and you can adjust the direction notes and try again.</p>
+        </details>
+        <details>
+          <summary>Where does my photo go?</summary>
+          <p>Your photo is cropped in your browser and sent to MartLLM only to produce your clip. Your key stays in this browser tab and is never sent to us. Disconnect at any time to erase it from the tab.</p>
+        </details>
+        <details>
+          <summary>Can I use the clips commercially?</summary>
+          <p>Check the MartLLM and model terms for your use case before commercial use. You are responsible for the photo you upload, for the rights to anything in it, and for following each platform's rules on labelled promotional content.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <div class="f-brand">
+      <b>MotionForge Studio</b>
+      <p style="margin-top:8px">A cinematic clip studio for sellers, creators and small brands. Renders run on the HappyWan reference-to-video model through MartLLM, billed to your MartLLM balance at the model price plus a 20% studio fee.</p>
+    </div>
+    <div>
+      <p><a href="#studio">Studio</a> · <a href="#pricing">Pricing</a> · <a href="#faq">Questions</a></p>
+      <p style="margin-top:8px">Prices are estimates until the free quote check confirms them.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-back" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal">
+    <h3 id="confirmTitle">Render this clip?</h3>
+    <p id="confirmSummary">10 seconds at 1080p Full HD, 9:16 frame, with sound.</p>
+    <div class="m-price" id="confirmPrice">$1.81</div>
+    <p class="m-sub" id="confirmSub">Estimated total — MartLLM model price + 20% studio fee, billed to your MartLLM balance. If the render fails, you are not charged.</p>
+    <div class="m-actions">
+      <button class="btn" id="confirmCancel">Keep editing</button>
+      <button class="btn btn-gold" id="confirmGo">Render now</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* ================================================================
+   CONFIG — MotionForge Studio is registered with MartLLM at a
+   20% app fee; clientId below is the issued public app id.
+   The paste-your-own-key path remains as a fallback.
+   ================================================================ */
+const CONFIG = {
+  clientId: "4dc7eaf6-de64-4a65-8d15-fe99d7a1dd99",
+  feeMultiplier: 1.20,
+  model: "alibaba/happy-wan/reference-to-video",
+  authUrl: "https://martllm.com/auth",
+  keyExchangeUrl: "https://martllm.com/api/v1/auth/keys",
+  videoUrl: "https://api.martllm.com/v1/video/generations",
+  pricePerSecond: { "480p": 0.033, "720p": 0.0755, "1080p": 0.1511 },
+  pollMs: 5000,
+  pollTimeoutMs: 15 * 60 * 1000,
+  quoteTtlMs: 2 * 60 * 1000,
+  apiHost: "api.martllm.com",
+};
+const KEY_STORAGE = "motionforge:martllm-key";
+const PKCE_STORAGE = "motionforge:pkce";
+const JOB_STORAGE = "motionforge:pending-job";
+
+const PRESETS = [
+  { id:"turntable", name:"Turntable 360", tag:"Full rotation",
+    icon:'<circle cx="20" cy="20" r="11" fill="none" stroke="#e8b34b" stroke-width="2"/><path d="M20 9 A11 11 0 0 1 31 20" fill="none" stroke="#f5cf7d" stroke-width="3" stroke-linecap="round"/><path d="M31 14 L31 21 L24 20" fill="none" stroke="#f5cf7d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+    prompt:"Studio turntable product film: the subject rotates a full smooth 360 degrees on a dark reflective pedestal, soft key light sweeping across its surfaces, gentle rim light tracing the silhouette, shallow depth of field, slow and confident pacing, premium commercial finish, subject stays centred and sharp throughout." },
+  { id:"pushin", name:"Cinematic Push-In", tag:"Slow dolly",
+    icon:'<rect x="7" y="11" width="26" height="18" rx="3" fill="none" stroke="#e8b34b" stroke-width="2"/><path d="M14 20 L26 20 M22 15 L27 20 L22 25" fill="none" stroke="#f5cf7d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+    prompt:"Cinematic slow dolly push-in toward the subject, starting wide and ending in an intimate close-up, warm practical light glowing in the background, fine dust motes drifting through a soft light beam, anamorphic feel, elegant and quiet, the final frame holds on the finest detail." },
+  { id:"orbit", name:"Orbit Hero", tag:"Arc shot",
+    icon:'<circle cx="20" cy="20" r="5" fill="#e8b34b"/><ellipse cx="20" cy="20" rx="16" ry="7" fill="none" stroke="#f5cf7d" stroke-width="2" transform="rotate(-18 20 20)"/>',
+    prompt:"Hero orbit shot: the camera arcs gracefully around the subject at a low angle while the subject stands monumental against a dramatic gradient backdrop, light flares kiss the edges as the arc completes, heroic scale, crisp reflections on the floor, blockbuster product-launch energy." },
+  { id:"splash", name:"Splash & Shine", tag:"Liquid energy",
+    icon:'<path d="M20 5 Q29 17 29 24 A9 9 0 1 1 11 24 Q11 17 20 5 Z" fill="none" stroke="#3ec6b8" stroke-width="2.2"/><path d="M15 25 A5 5 0 0 0 20 30" fill="none" stroke="#9fe8df" stroke-width="2.2" stroke-linecap="round"/>',
+    prompt:"High-speed splash commercial: crystal water arcs and droplets burst around the subject in elegant slow motion, every droplet catching bright studio light, the subject emerges gleaming and untouched at the centre, fresh and invigorating, ultra-clean background, sparkling highlights." },
+  { id:"unboxing", name:"Unboxing Reveal", tag:"The reveal",
+    icon:'<path d="M6 16 L20 8 L34 16 L34 30 L20 37 L6 30 Z" fill="none" stroke="#e8b34b" stroke-width="2" stroke-linejoin="round"/><path d="M6 16 L20 23 L34 16 M20 23 L20 37" fill="none" stroke="#f5cf7d" stroke-width="2" stroke-linejoin="round"/>',
+    prompt:"Unboxing reveal film: hands lift the lid of a premium matte box, soft tissue parts, and the subject rises into a shaft of warm light as the camera pushes closer, anticipation building to a satisfying reveal, gentle floating particles, luxurious and tactile." },
+  { id:"macro", name:"Macro Detail", tag:"Texture study",
+    icon:'<circle cx="17" cy="17" r="10" fill="none" stroke="#e8b34b" stroke-width="2.2"/><path d="M24.5 24.5 L34 34" stroke="#f5cf7d" stroke-width="3" stroke-linecap="round"/><path d="M12 17 L22 17 M17 12 L17 22" stroke="#a7adb8" stroke-width="1.6" stroke-linecap="round"/>',
+    prompt:"Macro texture study: the camera glides slowly across the subject surface in extreme close-up, revealing stitching, grain, brushed metal and polished edges in raking light, focus breathing gently from one detail to the next, craftsmanship made visible, calm and precise." },
+  { id:"lifestyle", name:"Handheld Lifestyle", tag:"In real life",
+    icon:'<rect x="13" y="5" width="14" height="30" rx="3.5" fill="none" stroke="#e8b34b" stroke-width="2"/><line x1="17" y1="30" x2="23" y2="30" stroke="#f5cf7d" stroke-width="2.4" stroke-linecap="round"/>',
+    prompt:"Handheld lifestyle film: natural window light, the subject in everyday use in a warm real setting, gentle human camera movement with soft focus pulls, genuine morning atmosphere, colours rich and true, the feeling of a favourite object in daily life." },
+  { id:"sweep", name:"Before-After Sweep", tag:"Transformation",
+    icon:'<rect x="6" y="9" width="28" height="22" rx="3" fill="none" stroke="#e8b34b" stroke-width="2"/><path d="M20 9 L20 31" stroke="#f5cf7d" stroke-width="2.4"/><path d="M11 20 L17 20 M23 20 L29 20" stroke="#a7adb8" stroke-width="2" stroke-linecap="round"/>',
+    prompt:"Before-and-after transformation: a smooth light sweep travels across the frame and the scene transforms from plain and muted to rich, polished and glowing, the subject unchanged but presented at its absolute best, satisfying single continuous move, bright confident finish." },
+];
+const RATIOS = [
+  { id:"9:16", w:9, h:16, maxW:380 }, { id:"16:9", w:16, h:9, maxW:560 },
+  { id:"1:1", w:1, h:1, maxW:470 }, { id:"4:3", w:4, h:3, maxW:520 },
+  { id:"3:4", w:3, h:4, maxW:420 }, { id:"21:9", w:21, h:9, maxW:560 },
+];
+const RESOLUTIONS = ["480p", "720p", "1080p"];
+const RES_LABELS = { "480p": "Draft", "720p": "HD", "1080p": "Full HD" };
+const QUALITY_DIRECTION = " Render direction: clean studio lighting, rich fine detail, sharp readable label and text, smooth controlled camera motion, consistent product shape, colour and proportions from first frame to last, no warping, no morphing, no melting edges, photoreal finish.";
+
+const $ = (id) => document.getElementById(id);
+const state = {
+  preset: PRESETS[0], ratio: RATIOS[0], resolution: "1080p",
+  duration: 10, audio: true,
+  image: null,          // {name, size, width, height, bitmap}
+  croppedUri: "",
+  quote: null,          // {model, fee, total, at} after a successful quote check
+  rendering: false,
+  posting: false,
+  crop: { cx: 0.5, cy: 0.5, zoom: 1 },
+  history: [],
+};
+
+/* ---------------- key handling (tab only) ---------------- */
+function getKey() { try { return sessionStorage.getItem(KEY_STORAGE) || ""; } catch (e) { return ""; } }
+function setKey(key) {
+  try {
+    if (key) sessionStorage.setItem(KEY_STORAGE, key);
+    else sessionStorage.removeItem(KEY_STORAGE);
+  } catch (e) { /* storage blocked: key simply will not persist */ }
+  clearQuote();
+  renderConnection();
+}
+function renderConnection() {
+  const key = getKey();
+  $("connDot").classList.toggle("on", !!key);
+  $("connText").textContent = key ? "Connected · key …" + key.slice(-4) : "Not connected";
+  $("disconnectBtn").hidden = !key;
+  $("connectBtn").textContent = key ? "Reconnect MartLLM" : "Connect MartLLM";
+}
+function showNotice(el, text, kind) { el.textContent = text; el.className = "notice show" + (kind ? " " + kind : ""); }
+function hideNotice(el) { el.className = "notice"; el.textContent = ""; }
+
+/* ---------------- Connect with MartLLM (OAuth + PKCE) ---------------- */
+function base64Url(bytes) {
+  let bin = ""; bytes.forEach((b) => { bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function randomString(len) {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~";
+  const bytes = new Uint8Array(len); crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => alphabet[b % alphabet.length]).join("");
+}
+async function sha256Base64Url(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return base64Url(new Uint8Array(digest));
+}
+async function startConnect() {
+  hideNotice($("heroNotice"));
+  if (!CONFIG.clientId || CONFIG.clientId === "REPLACE_WITH_CLIENT_ID") {
+    showNotice($("heroNotice"),
+      "One-click Connect opens with the studio registration. Until then, paste your own MartLLM key below — the studio works exactly the same, billed to your balance.", "");
+    $("pasteBox").classList.add("show");
+    $("pasteKey").focus();
+    return;
+  }
+  const codeVerifier = randomString(64);
+  const stateValue = randomString(32);
+  const codeChallenge = await sha256Base64Url(codeVerifier);
+  try { sessionStorage.setItem(PKCE_STORAGE, JSON.stringify({ codeVerifier, state: stateValue })); } catch (e) {}
+  const params = new URLSearchParams({
+    client_id: CONFIG.clientId,
+    callback_url: location.origin + location.pathname,
+    code_challenge: codeChallenge,
+    code_challenge_method: "S256",
+    state: stateValue,
+  });
+  location.href = CONFIG.authUrl + "?" + params.toString();
+}
+async function handleAuthCallback() {
+  const params = new URLSearchParams(location.search);
+  const code = params.get("code");
+  if (!code) return;
+  const returnedState = params.get("state");
+  history.replaceState(null, "", location.pathname + location.hash);
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(PKCE_STORAGE) || "null"); } catch (e) { saved = null; }
+  try { sessionStorage.removeItem(PKCE_STORAGE); } catch (e) {}
+  if (!saved || !saved.codeVerifier || saved.state !== returnedState) {
+    showNotice($("heroNotice"), "That sign-in link could not be verified. Please connect again.", "err");
+    return;
+  }
+  showNotice($("heroNotice"), "Finishing your MartLLM connection…", "");
+  try {
+    const res = await fetch(CONFIG.keyExchangeUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code: code, code_verifier: saved.codeVerifier, code_challenge_method: "S256" }),
+    });
+    const data = await res.json().catch(() => ({}));
+    const key = data.key || data.api_key || data.apiKey || "";
+    if (!res.ok || !key) throw new Error(data.error || data.message || ("HTTP " + res.status));
+    setKey(key);
+    showNotice($("heroNotice"), "Connected. Your key lives only in this browser tab — pick a photo and direct your first clip.", "ok");
+    document.getElementById("studio").scrollIntoView({ behavior: "smooth" });
+  } catch (err) {
+    showNotice($("heroNotice"), "MartLLM did not complete the connection (" + err.message + "). Please try connecting again.", "err");
+  }
+}
+
+/* ---------------- estimator ---------------- */
+function estimate(duration, resolution) {
+  const model = CONFIG.pricePerSecond[resolution] * duration;
+  const fee = model * (CONFIG.feeMultiplier - 1);
+  return { model, fee, total: model + fee };
+}
+function money(n) { return "$" + n.toFixed(2); }
+function money3(n) { return "$" + n.toFixed(3); }
+function refreshEstimate() {
+  const est = estimate(state.duration, state.resolution);
+  $("estModelLabel").textContent = "Model price · " + state.duration + " sec at " + state.resolution + " " + RES_LABELS[state.resolution];
+  $("estModel").textContent = money3(est.model);
+  $("estFee").textContent = money3(est.fee);
+  $("estTotal").textContent = money(est.total);
+  $("frameTag").textContent = state.ratio.id + " · " + state.resolution + " " + RES_LABELS[state.resolution] + " · " + state.duration + " sec";
+  return est;
+}
+function clearQuote() {
+  state.quote = null;
+  const box = $("quoteResult");
+  if (box) { box.className = "quote-result"; box.textContent = ""; }
+}
+function liveQuote() {
+  if (!state.quote) return null;
+  if (Date.now() - state.quote.at > CONFIG.quoteTtlMs) { clearQuote(); return null; }
+  return state.quote;
+}
+/* Live quote figure from MartLLM is the final total, studio fee already
+   included (verified live 18 Dec 2026: 5 sec 480p quoted $0.16 total).
+   The breakdown is derived from that total, never added on top of it. */
+function quoteBreakdown(total) {
+  const model = total / CONFIG.feeMultiplier;
+  return { model, fee: total - model, total };
+}
+
+/* ---------------- presets, frames, resolution ---------------- */
+function renderPresets() {
+  const box = $("presets");
+  box.innerHTML = "";
+  PRESETS.forEach((p) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "preset";
+    btn.setAttribute("aria-pressed", p.id === state.preset.id ? "true" : "false");
+    btn.innerHTML = '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">' + p.icon + "</svg>" +
+      '<div class="p-name">' + p.name + '</div><div class="p-tag">' + p.tag + "</div>";
+    btn.addEventListener("click", () => {
+      state.preset = p;
+      $("prompt").value = p.prompt + QUALITY_DIRECTION;
+      clearQuote();
+      renderPresets();
+    });
+    box.appendChild(btn);
+  });
+}
+function renderSeg(el, items, currentId, onPick, labelOf) {
+  el.innerHTML = "";
+  items.forEach((item) => {
+    const id = typeof item === "string" ? item : item.id;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    if (labelOf) { btn.innerHTML = labelOf(item); } else { btn.textContent = id; }
+    btn.setAttribute("aria-pressed", id === currentId ? "true" : "false");
+    btn.addEventListener("click", () => onPick(item));
+    el.appendChild(btn);
+  });
+}
+function renderControls() {
+  renderSeg($("ratioSeg"), RATIOS, state.ratio.id, (r) => {
+    state.ratio = r; clearQuote(); applyFrame(); recrop(); renderControls(); refreshEstimate();
+  });
+  renderSeg($("resSeg"), RESOLUTIONS, state.resolution, (r) => {
+    state.resolution = r; clearQuote(); renderControls(); refreshEstimate();
+  }, (r) => r + "<small>" + RES_LABELS[r] + "</small>");
+}
+function applyFrame() {
+  const frame = $("frame");
+  frame.style.aspectRatio = state.ratio.w + "/" + state.ratio.h;
+  frame.style.maxWidth = state.ratio.maxW + "px";
+}
+
+/* ---------------- photo upload + crop ---------------- */
+function cropRect(imgW, imgH, ratioW, ratioH, crop) {
+  const target = ratioW / ratioH;
+  const source = imgW / imgH;
+  let w, h;
+  if (source > target) { h = imgH; w = Math.round(imgH * target); }
+  else { w = imgW; h = Math.round(imgW / target); }
+  const zoom = crop && crop.zoom ? Math.max(1, Math.min(2.5, crop.zoom)) : 1;
+  w = Math.max(2, Math.round(w / zoom)); h = Math.max(2, Math.round(h / zoom));
+  const cx = crop ? Math.max(0, Math.min(1, crop.cx)) : 0.5;
+  const cy = crop ? Math.max(0, Math.min(1, crop.cy)) : 0.5;
+  const x = Math.max(0, Math.min(imgW - w, Math.round(cx * imgW - w / 2)));
+  const y = Math.max(0, Math.min(imgH - h, Math.round(cy * imgH - h / 2)));
+  return { x, y, w, h };
+}
+function recrop() {
+  if (!state.image) { state.croppedUri = ""; return; }
+  const img = state.image.bitmap;
+  const rect = cropRect(state.image.width, state.image.height, state.ratio.w, state.ratio.h, state.crop);
+  const maxSide = 1920;
+  const scale = Math.min(1, maxSide / Math.max(rect.w, rect.h));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(2, Math.round(rect.w * scale));
+  canvas.height = Math.max(2, Math.round(rect.h * scale));
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(img, rect.x, rect.y, rect.w, rect.h, 0, 0, canvas.width, canvas.height);
+  state.croppedUri = canvas.toDataURL("image/jpeg", 0.92);
+  const payloadBytes = Math.round(state.croppedUri.length * 3 / 4);
+  const warn = $("payloadWarn");
+  if (payloadBytes > 1.5 * 1024 * 1024) {
+    warn.textContent = "Heads up: this framed photo is about " + (payloadBytes / 1048576).toFixed(1) +
+      " MB to send. Very detailed photos can hit upload limits — if a quote or render is refused, zoom out a little or pick 720p HD and try again.";
+    warn.classList.add("show");
+  } else { warn.classList.remove("show"); warn.textContent = ""; }
+  const frameImg = $("frameImg");
+  frameImg.src = state.croppedUri;
+  frameImg.hidden = false;
+  $("frameEmpty").style.display = "none";
+  $("frameVideo").hidden = true;
+  $("resultActions").classList.remove("show");
+  $("cropTools").classList.add("show");
+}
+async function decodePhoto(file) {
+  /* Respect EXIF orientation; shrink very large photos before they can freeze the tab. */
+  if (window.createImageBitmap) {
+    try {
+      const probe = await createImageBitmap(file, { imageOrientation: "from-image" });
+      const maxSide = Math.max(probe.width, probe.height);
+      if (maxSide > 8000) {
+        const scale = 8000 / maxSide;
+        const shrunk = await createImageBitmap(file, {
+          imageOrientation: "from-image",
+          resizeWidth: Math.max(2, Math.round(probe.width * scale)),
+          resizeHeight: Math.max(2, Math.round(probe.height * scale)),
+          resizeQuality: "high",
+        });
+        probe.close && probe.close();
+        return shrunk;
+      }
+      return probe;
+    } catch (e) { /* fall through to Image decode */ }
+  }
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = url;
+  });
+}
+function handleFile(file) {
+  hideNotice($("studioNotice"));
+  if (!file) return;
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
+    showNotice($("studioNotice"), "That file type will not work here — please choose a JPG, PNG or WebP photo.", "err");
+    return;
+  }
+  if (file.size > 15 * 1024 * 1024) {
+    showNotice($("studioNotice"), "That photo is over 15 MB. A smaller export of the same shot will render just as well.", "err");
+    return;
+  }
+  const url = URL.createObjectURL(file);
+  decodePhoto(file).then((img) => {
+    const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+    if (!w || !h) throw new Error("empty image");
+    state.image = { name: file.name, size: file.size, width: w, height: h, bitmap: img };
+    state.crop = { cx: 0.5, cy: 0.5, zoom: 1 };
+    $("cropZoom").value = "100";
+    $("fileThumb").src = url;
+    $("fileName").textContent = file.name;
+    $("fileMeta").textContent = w + " × " + h + " · " + (file.size / 1024).toFixed(0) + " KB · drag in the frame to reposition";
+    $("fileRow").classList.add("show");
+    clearQuote();
+    recrop();
+  }).catch(() => showNotice($("studioNotice"), "That photo could not be read. Please try a different file.", "err"));
+}
+function removePhoto() {
+  state.image = null;
+  state.croppedUri = "";
+  $("fileRow").classList.remove("show");
+  $("fileInput").value = "";
+  $("frameImg").hidden = true;
+  $("frameVideo").hidden = true;
+  $("frameEmpty").style.display = "grid";
+  $("resultActions").classList.remove("show");
+  $("cropTools").classList.remove("show");
+  $("payloadWarn").classList.remove("show");
+  clearQuote();
+}
+
+/* ---------------- validation + payload ---------------- */
+function validateStudio() {
+  if (!getKey()) return "Connect your MartLLM account first — or paste your own MartLLM key at the top of the page. Browsing and estimating are free.";
+  if (!state.image || !state.croppedUri) return "Add your photo first — the clip is built from it.";
+  if (!$("prompt").value.trim()) return "Direction notes are empty. Pick a camera move above, or describe the scene in your own words.";
+  return "";
+}
+function buildPayload(validateOnly) {
+  const payload = {
+    model: CONFIG.model,
+    prompt: $("prompt").value.trim(),
+    image_url: state.croppedUri,
+    resolution: state.resolution,
+    duration_seconds: state.duration,
+    aspect_ratio: state.ratio.id,
+    audio: state.audio,
+  };
+  if (validateOnly) payload.validate = true;
+  return payload;
+}
+function pickNumber(obj, keys) {
+  for (const k of keys) {
+    if (obj && typeof obj[k] === "number" && isFinite(obj[k])) return obj[k];
+    if (obj && typeof obj[k] === "string" && obj[k] !== "" && isFinite(Number(obj[k]))) return Number(obj[k]);
+  }
+  return null;
+}
+function friendlyError(status, data) {
+  const raw = (data && (data.error || data.message || data.detail)) || "";
+  const text = typeof raw === "string" ? raw : JSON.stringify(raw);
+  if (status === 401 || status === 403) return "Your MartLLM key was rejected — it may have been disconnected or revoked. Reconnect MartLLM at the top of the page and try again.";
+  if (status === 402 || /balance|insufficient|credit/i.test(text)) return "Your MartLLM balance does not cover this render. Top up on MartLLM, or shorten the clip / lower the resolution, then quote again.";
+  if (status === 429) return "MartLLM is rate-limiting requests right now. Wait a minute and try again — nothing was charged.";
+  if (status >= 500) return "MartLLM hit a server problem (" + status + "). Nothing was charged; please try again shortly.";
+  return text ? "MartLLM said: " + text : "The request did not go through (HTTP " + status + "). Nothing was charged.";
+}
+async function postGeneration(validateOnly) {
+  let res;
+  try {
+    res = await fetch(CONFIG.videoUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + getKey() },
+      body: JSON.stringify(buildPayload(validateOnly)),
+    });
+  } catch (e) {
+    const err = new Error(validateOnly
+      ? "Could not reach MartLLM to check the price. Check your connection and try again — nothing was charged."
+      : "The connection dropped while sending the render. It may already have been accepted by MartLLM — check your MartLLM account history before rendering again, so you are not billed twice for the same clip.");
+    err.ambiguous = !validateOnly;
+    throw err;
+  }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(friendlyError(res.status, data));
+  return data;
+}
+
+/* ---------------- quote ---------------- */
+async function runQuote() {
+  hideNotice($("studioNotice"));
+  const problem = validateStudio();
+  if (problem) { showNotice($("studioNotice"), problem, "err"); return; }
+  const btn = $("quoteBtn");
+  btn.disabled = true; btn.textContent = "Checking price…";
+  try {
+    const data = await postGeneration(true);
+    const quotedTotal = pickNumber(data, ["total_usd", "total", "price_usd", "price", "cost_usd", "cost", "amount_usd", "estimate_usd", "estimated_cost", "model_price_usd", "model_price"]);
+    const est = estimate(state.duration, state.resolution);
+    const box = $("quoteResult");
+    if (quotedTotal != null) {
+      const q = quoteBreakdown(quotedTotal);
+      state.quote = { model: q.model, fee: q.fee, total: q.total, source: "live", at: Date.now() };
+      box.innerHTML = "Live quote, studio fee included: <b>" + money(q.total) + "</b> total for " + state.duration + " sec at " + state.resolution +
+        " " + RES_LABELS[state.resolution] + ". Breakdown: model price <b>" + money3(q.model) + "</b> + 20% studio fee <b>" + money3(q.fee) +
+        "</b> = <b>" + money3(q.total) + "</b>. This live quote holds for 2 minutes; marketplace prices move, and the final charge follows the live price at render time.";
+    } else {
+      state.quote = { model: est.model, fee: est.fee, total: est.total, source: "estimate", at: Date.now() };
+      box.innerHTML = "Quote check passed — MartLLM accepted the setup. Estimated model price <b>" + money3(est.model) + "</b> + 20% studio fee <b>" +
+        money3(est.fee) + "</b> = <b>" + money(est.total) + "</b> estimated total, held for 2 minutes. The final charge follows the live marketplace price at render time.";
+    }
+    box.className = "quote-result show";
+  } catch (err) {
+    showNotice($("studioNotice"), err.message, "err");
+  } finally {
+    btn.disabled = false; btn.textContent = "Free quote check";
+  }
+}
+
+/* ---------------- render + polling ---------------- */
+function setProgress(pct, label) {
+  $("progressBar").style.width = Math.max(3, Math.min(100, pct)) + "%";
+  $("progressWrap").setAttribute("aria-valuenow", String(Math.round(pct)));
+  if (label) $("statusText").textContent = label;
+}
+function trustedHttpsUrl(value) {
+  if (typeof value !== "string" || !value) return "";
+  try {
+    const u = new URL(value);
+    return u.protocol === "https:" ? u.href : "";
+  } catch (e) { return ""; }
+}
+function normalizePollUrl(pollUrl, jobId) {
+  let raw = typeof pollUrl === "string" ? pollUrl.trim() : "";
+  if (!raw && jobId) raw = "/v1/video/generations/" + encodeURIComponent(jobId);
+  if (!raw) return "";
+  try {
+    const u = raw.startsWith("/") ? new URL(raw, "https://" + CONFIG.apiHost) : new URL(raw);
+    if (u.protocol !== "https:" || u.hostname !== CONFIG.apiHost) return "";
+    return u.href;
+  } catch (e) { return ""; }
+}
+function findVideoUrl(data) {
+  if (!data || typeof data !== "object") return "";
+  const direct = data.video_url || data.output_url || data.result_url || data.download_url || data.url || "";
+  const directOk = trustedHttpsUrl(direct);
+  if (directOk) return directOk;
+  const nested = data.result || data.output || data.data || {};
+  const nestedOk = trustedHttpsUrl(nested);
+  if (nestedOk) return nestedOk;
+  if (nested && typeof nested === "object") {
+    const inner = trustedHttpsUrl(nested.video_url || nested.output_url || nested.url || nested.download_url || "");
+    if (inner) return inner;
+    if (Array.isArray(nested) && nested[0]) return findVideoUrl(nested[0]);
+  }
+  if (Array.isArray(data.outputs) && data.outputs[0]) return findVideoUrl(data.outputs[0]);
+  return "";
+}
+async function fetchClipBlob(url) {
+  const safe = trustedHttpsUrl(url);
+  if (!safe) throw new Error("untrusted clip address");
+  const host = new URL(safe).hostname;
+  const headers = host === CONFIG.apiHost ? { "Authorization": "Bearer " + getKey() } : {};
+  const res = await fetch(safe, { headers });
+  if (!res.ok) throw new Error("download HTTP " + res.status);
+  return res.blob();
+}
+async function pollJob(jobId, pollUrl, startedAt) {
+  const url = normalizePollUrl(pollUrl, jobId);
+  if (!url) throw new Error("MartLLM returned a job reference this studio cannot follow safely. Check your MartLLM account for the render before trying again, so you are not billed twice.");
+  let httpErrors = 0;
+  while (true) {
+    const elapsed = Date.now() - startedAt;
+    if (elapsed > CONFIG.pollTimeoutMs) {
+      throw new Error("The render is taking longer than 15 minutes. It may still finish on MartLLM — check your MartLLM account before rendering again, so you are not billed twice for the same clip.");
+    }
+    await new Promise((r) => setTimeout(r, CONFIG.pollMs));
+    let data;
+    try {
+      const res = await fetch(url, { headers: { "Authorization": "Bearer " + getKey() } });
+      data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        httpErrors += 1;
+        if (res.status === 401 || res.status === 403 || res.status === 404 || httpErrors >= 3) {
+          throw new Error(friendlyError(res.status, data) + " Polling stopped — check your MartLLM account for this render before trying again.");
+        }
+        continue;
+      }
+      httpErrors = 0;
+    } catch (err) {
+      if (/rejected|balance|rate-limiting|Polling stopped/.test(err.message)) throw err;
+      httpErrors += 1;
+      if (httpErrors >= 3) throw new Error("Lost contact with MartLLM while checking the render. It may still finish — check your MartLLM account before rendering again, so you are not billed twice.");
+      continue; /* brief network hiccup: keep polling */
+    }
+    const status = String(data.status || data.state || "").toLowerCase();
+    const secs = Math.floor((Date.now() - startedAt) / 1000);
+    $("statusClock").textContent = Math.floor(secs / 60) + ":" + String(secs % 60).padStart(2, "0");
+    if (status === "succeeded" || status === "success" || status === "completed" || status === "done") {
+      setProgress(100, "Finished");
+      return data;
+    }
+    if (status === "failed" || status === "error" || status === "cancelled" || status === "canceled") {
+      const reason = data.error || data.message || data.failure_reason || "the render did not complete";
+      throw new Error("Render failed: " + (typeof reason === "string" ? reason : JSON.stringify(reason)) + ". You were not charged. Adjust the direction notes and try again.");
+    }
+    const pct = 12 + Math.min(76, (elapsed / (4 * 60 * 1000)) * 76);
+    setProgress(pct, status === "queued" || status === "pending" ? "Queued at MartLLM" : "Rendering your clip");
+    $("recText").textContent = status === "queued" || status === "pending" ? "Queued" : "Rendering";
+  }
+}
+async function runRender() {
+  if (state.rendering || state.posting) return;
+  hideNotice($("studioNotice"));
+  const problem = validateStudio();
+  if (problem) { showNotice($("studioNotice"), problem, "err"); return; }
+  const pending = loadPendingJob();
+  if (pending && pending.jobId) {
+    showNotice($("studioNotice"), "A previous render is still being tracked. Resuming it instead of starting a new charge — check your MartLLM account if it does not finish.", "err");
+    resumePendingJob(pending);
+    return;
+  }
+  state.rendering = true;
+  state.posting = true;
+  const genBtn = $("generateBtn"), quoteBtn = $("quoteBtn"), goBtn = $("confirmGo");
+  genBtn.disabled = true; quoteBtn.disabled = true; goBtn.disabled = true;
+  genBtn.textContent = "Rendering…";
+  $("renderStatus").classList.add("show");
+  $("resultActions").classList.remove("show");
+  $("recBadge").classList.add("show");
+  $("recText").textContent = "Queued";
+  $("statusClock").textContent = "0:00";
+  setProgress(6, "Sending to MartLLM");
+  const startedAt = Date.now();
+  try {
+    const job = await postGeneration(false);
+    state.posting = false;
+    const jobId = job.id || job.job_id || job.generation_id || "";
+    const pollUrl = normalizePollUrl(job.poll_url || job.pollUrl || "", jobId);
+    if (!jobId && !pollUrl) throw new Error("MartLLM accepted the request but returned no job reference this studio can follow. Check your MartLLM account before trying again, so you are not billed twice.");
+    savePendingJob({ jobId, pollUrl, startedAt, presetId: state.preset.id, duration: state.duration, resolution: state.resolution });
+    setProgress(12, "Queued at MartLLM");
+    await finishRender(jobId, pollUrl, startedAt);
+  } catch (err) {
+    showNotice($("studioNotice"), err.message, "err");
+    setProgress(0, "Stopped");
+    if (/Render failed/.test(err.message)) clearPendingJob();
+  } finally {
+    state.rendering = false;
+    state.posting = false;
+    genBtn.disabled = false; quoteBtn.disabled = false; goBtn.disabled = false;
+    genBtn.textContent = "Render my clip";
+    $("recBadge").classList.remove("show");
+  }
+}
+async function resumePendingJob(pending) {
+  if (state.rendering || !pending || !pending.jobId) return;
+  if (!getKey()) {
+    showNotice($("studioNotice"), "A render from earlier in this tab is still tracked. Connect MartLLM again and it will resume checking — do not render the same clip again yet.", "err");
+    return;
+  }
+  state.rendering = true;
+  const genBtn = $("generateBtn"), quoteBtn = $("quoteBtn");
+  genBtn.disabled = true; quoteBtn.disabled = true;
+  genBtn.textContent = "Rendering…";
+  $("renderStatus").classList.add("show");
+  $("recBadge").classList.add("show");
+  setProgress(20, "Resuming your render");
+  try {
+    await finishRender(pending.jobId, pending.pollUrl, pending.startedAt || Date.now());
+  } catch (err) {
+    showNotice($("studioNotice"), err.message, "err");
+    setProgress(0, "Stopped");
+    if (/Render failed/.test(err.message)) clearPendingJob();
+  } finally {
+    state.rendering = false;
+    genBtn.disabled = false; quoteBtn.disabled = false;
+    genBtn.textContent = "Render my clip";
+    $("recBadge").classList.remove("show");
+  }
+}
+function savePendingJob(job) {
+  try { sessionStorage.setItem(JOB_STORAGE, JSON.stringify(job)); } catch (e) {}
+}
+function loadPendingJob() {
+  try { return JSON.parse(sessionStorage.getItem(JOB_STORAGE) || "null"); } catch (e) { return null; }
+}
+function clearPendingJob() {
+  try { sessionStorage.removeItem(JOB_STORAGE); } catch (e) {}
+}
+async function finishRender(jobId, pollUrl, startedAt) {
+  const done = await pollJob(jobId, pollUrl, startedAt);
+  const remoteUrl = findVideoUrl(done);
+  if (!remoteUrl) throw new Error("The render finished but MartLLM returned no trusted clip address. Check your MartLLM account for the finished file.");
+  let playUrl = remoteUrl;
+  try {
+    const blob = await fetchClipBlob(remoteUrl);
+    playUrl = URL.createObjectURL(blob);
+  } catch (e) { /* validated https address still plays directly */ }
+  const video = $("frameVideo");
+  video.src = playUrl;
+  video.hidden = false;
+  $("frameImg").hidden = true;
+  const dl = $("downloadBtn");
+  dl.href = playUrl;
+  dl.download = "motionforge-" + state.preset.id + "-" + state.duration + "s.mp4";
+  $("resultActions").classList.add("show");
+  addHistory(playUrl);
+  clearPendingJob();
+  showNotice($("studioNotice"), "Your clip is ready. Press play in the preview, then download it for your channel.", "ok");
+  video.play().catch(() => {});
+}
+function addHistory(playUrl) {
+  const item = {
+    title: state.preset.name + " · " + state.duration + " sec · " + state.resolution,
+    meta: state.ratio.id + " frame" + (state.audio ? " · with sound" : " · silent") + " · " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+    thumb: state.croppedUri,
+    url: playUrl,
+  };
+  state.history.unshift(item);
+  while (state.history.length > 10) {
+    const dropped = state.history.pop();
+    if (dropped && dropped.url && dropped.url.startsWith("blob:")) URL.revokeObjectURL(dropped.url);
+  }
+  const list = $("historyList");
+  list.innerHTML = "";
+  state.history.forEach((h) => {
+    const row = document.createElement("div");
+    row.className = "hist-item";
+    row.innerHTML = '<img alt="Clip cover frame"><div class="h-main"><div class="h-title"></div><div class="h-meta"></div></div><a download="motionforge-clip.mp4">Download</a>';
+    row.querySelector("img").src = h.thumb;
+    row.querySelector(".h-title").textContent = h.title;
+    row.querySelector(".h-meta").textContent = h.meta;
+    row.querySelector("a").href = h.url;
+    list.appendChild(row);
+  });
+}
+
+/* ---------------- confirm dialog ---------------- */
+let confirmTrigger = null;
+function openConfirm() {
+  hideNotice($("studioNotice"));
+  const problem = validateStudio();
+  if (problem) { showNotice($("studioNotice"), problem, "err"); return; }
+  const est = estimate(state.duration, state.resolution);
+  const quote = liveQuote();
+  const total = quote ? quote.total : est.total;
+  $("confirmSummary").textContent = state.preset.name + " · " + state.duration + " seconds at " + state.resolution + " " + RES_LABELS[state.resolution] + ", " +
+    state.ratio.id + " frame, " + (state.audio ? "with sound." : "silent.");
+  $("confirmPrice").textContent = money(total);
+  $("confirmSub").textContent = (quote && quote.source === "live"
+    ? "Live quote, studio fee included — model price " + money3(quote.model) + " + 20% studio fee " + money3(quote.fee) + " = " + money3(quote.total) + " (quote held 2 minutes)"
+    : quote
+      ? "Quoted estimate — model price " + money3(quote.model) + " + 20% studio fee " + money3(quote.fee) + " (held 2 minutes)"
+      : "Estimated total") +
+    " — billed to your MartLLM balance at the live marketplace price. If the render fails, you are not charged.";
+  confirmTrigger = document.activeElement && document.activeElement !== document.body ? document.activeElement : $("generateBtn");
+  $("confirmModal").classList.add("show");
+  $("confirmGo").focus();
+}
+function closeConfirm() {
+  $("confirmModal").classList.remove("show");
+  if (confirmTrigger && confirmTrigger.focus) confirmTrigger.focus();
+  confirmTrigger = null;
+}
+
+/* ---------------- hero stage motion ---------------- */
+function initStage() {
+  const stage = $("stage"), carousel = $("carousel");
+  if (!stage || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let raf = null;
+  stage.addEventListener("pointermove", (e) => {
+    const rect = stage.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      carousel.style.transform = "rotateX(" + (-y * 9).toFixed(2) + "deg) rotateY(" + (x * 13).toFixed(2) + "deg)";
+    });
+  });
+  stage.addEventListener("pointerleave", () => { carousel.style.transform = ""; });
+}
+
+/* ---------------- wire up ---------------- */
+function init() {
+  $("marqueeTrack").innerHTML += $("marqueeTrack").innerHTML;
+  $("prompt").value = state.preset.prompt + QUALITY_DIRECTION;
+  renderPresets();
+  renderControls();
+  applyFrame();
+  refreshEstimate();
+  renderConnection();
+  handleAuthCallback();
+  initStage();
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const demo = $("demoVideo");
+  if (demo && reduced) { demo.removeAttribute("autoplay"); demo.pause(); }
+  if (demo) demo.addEventListener("error", () => { demo.removeAttribute("autoplay"); }, true);
+  const revealEls = document.querySelectorAll(".reveal");
+  if (!reduced && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en, i) => {
+        if (en.isIntersecting) { en.target.style.setProperty("--d", (i * 0.09) + "s"); en.target.classList.remove("pre"); en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.05, rootMargin: "0px 0px -4% 0px" });
+    const revealCheck = () => {
+      document.querySelectorAll(".reveal.pre").forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.96) { el.classList.remove("pre"); el.classList.add("in"); io.unobserve(el); }
+      });
+    };
+    revealEls.forEach((el) => {
+      if (el.getBoundingClientRect().top > window.innerHeight * 0.92) { el.classList.add("pre"); io.observe(el); }
+      else el.classList.add("in");
+    });
+    window.addEventListener("scroll", revealCheck, { passive: true });
+    window.addEventListener("hashchange", () => setTimeout(revealCheck, 60));
+  } else {
+    revealEls.forEach((el) => el.classList.add("in"));
+  }
+  const pendingJob = loadPendingJob();
+  if (pendingJob && pendingJob.jobId) resumePendingJob(pendingJob);
+
+  $("connectBtn").addEventListener("click", startConnect);
+  $("disconnectBtn").addEventListener("click", () => {
+    setKey("");
+    showNotice($("heroNotice"), "Disconnected. Your key has been erased from this browser tab.", "ok");
+  });
+  $("pasteSave").addEventListener("click", () => {
+    const value = $("pasteKey").value.trim();
+    if (!value) { showNotice($("heroNotice"), "Paste your MartLLM key first.", "err"); return; }
+    setKey(value);
+    $("pasteKey").value = "";
+    $("pasteBox").classList.remove("show");
+    showNotice($("heroNotice"), "Key saved for this tab only. Pick a photo and direct your first clip.", "ok");
+    document.getElementById("studio").scrollIntoView({ behavior: "smooth" });
+  });
+
+  const dz = $("dropzone"), fileInput = $("fileInput");
+  dz.addEventListener("click", () => fileInput.click());
+  dz.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); } });
+  ["dragenter", "dragover"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add("drag"); }));
+  ["dragleave", "drop"].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove("drag"); }));
+  dz.addEventListener("drop", (e) => handleFile(e.dataTransfer.files && e.dataTransfer.files[0]));
+  fileInput.addEventListener("change", () => handleFile(fileInput.files && fileInput.files[0]));
+  $("removeFile").addEventListener("click", removePhoto);
+
+  $("prompt").addEventListener("input", clearQuote);
+  $("duration").addEventListener("input", (e) => {
+    state.duration = Number(e.target.value);
+    $("durationVal").innerHTML = state.duration + " <small>sec</small>";
+    clearQuote(); refreshEstimate();
+  });
+  $("audioToggle").addEventListener("change", (e) => { state.audio = e.target.checked; clearQuote(); });
+
+  $("cropZoom").addEventListener("input", (e) => {
+    state.crop.zoom = Number(e.target.value) / 100;
+    clearQuote(); recrop();
+  });
+  $("cropReset").addEventListener("click", () => {
+    state.crop = { cx: 0.5, cy: 0.5, zoom: 1 };
+    $("cropZoom").value = "100";
+    clearQuote(); recrop();
+  });
+  let dragCrop = null;
+  const frameImg = $("frameImg");
+  frameImg.addEventListener("pointerdown", (e) => {
+    if (!state.image) return;
+    dragCrop = { x: e.clientX, y: e.clientY, cx: state.crop.cx, cy: state.crop.cy };
+    frameImg.setPointerCapture(e.pointerId);
+  });
+  frameImg.addEventListener("pointermove", (e) => {
+    if (!dragCrop || !state.image) return;
+    const rect = $("frame").getBoundingClientRect();
+    state.crop.cx = Math.max(0, Math.min(1, dragCrop.cx - (e.clientX - dragCrop.x) / rect.width));
+    state.crop.cy = Math.max(0, Math.min(1, dragCrop.cy - (e.clientY - dragCrop.y) / rect.height));
+    recrop();
+  });
+  ["pointerup", "pointercancel"].forEach((ev) => frameImg.addEventListener(ev, () => {
+    if (dragCrop) { dragCrop = null; clearQuote(); }
+  }));
+
+  $("quoteBtn").addEventListener("click", runQuote);
+  $("generateBtn").addEventListener("click", openConfirm);
+  $("confirmCancel").addEventListener("click", closeConfirm);
+  $("confirmModal").addEventListener("click", (e) => { if (e.target === $("confirmModal")) closeConfirm(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeConfirm();
+    if (e.key === "Tab" && $("confirmModal").classList.contains("show")) {
+      const focusables = Array.from($("confirmModal").querySelectorAll("button:not([disabled])"));
+      if (!focusables.length) return;
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  $("confirmGo").addEventListener("click", () => { closeConfirm(); runRender(); });
+  $("againBtn").addEventListener("click", () => {
+    $("frameVideo").hidden = true;
+    if (state.croppedUri) { $("frameImg").hidden = false; }
+    $("resultActions").classList.remove("show");
+    document.getElementById("studio").scrollIntoView({ behavior: "smooth" });
+  });
+}
+document.addEventListener("DOMContentLoaded", init);
+
+/* Studio QA hooks, only with ?qa=1 (no keys, no network) */
+if (new URLSearchParams(location.search).get("qa") === "1") {
+  window.__MF__ = { CONFIG, PRESETS, RATIOS, RES_LABELS, QUALITY_DIRECTION, estimate, quoteBreakdown, cropRect, buildPayload, validateStudio, findVideoUrl, normalizePollUrl, trustedHttpsUrl, liveQuote, clearQuote, state };
+}
+</script>
+</body>
+</html>
