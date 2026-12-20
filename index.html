@@ -17,7 +17,7 @@
 <meta name="twitter:description" content="One photo in. A Full HD studio clip out. Full price shown before you render.">
 <meta name="twitter:image" content="https://motionforge.duckdns.org/share.jpg">
 <meta name="theme-color" content="#0b0d10">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MotionForge Studio","url":"https://motionforge.duckdns.org/","applicationCategory":"MultimediaApplication","operatingSystem":"Web","description":"Turn one product photo into a cinematic studio clip. Full price shown before you render; renders bill your own MartLLM balance plus a 20% studio fee."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MotionForge Studio","url":"https://motionforge.duckdns.org/","applicationCategory":"MultimediaApplication","operatingSystem":"Web","description":"Turn one product photo into a cinematic studio clip. Full price shown before you render; renders bill your own MartLLM balance plus a 10% studio fee."}</script>
 <link rel="canonical" href="https://motionforge.duckdns.org/">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src https:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d10'/%3E%3Cpath d='M18 44 L32 16 L46 44 L38 44 L32 30 L26 44 Z' fill='%23e8b34b'/%3E%3C/svg%3E">
@@ -395,7 +395,7 @@ footer b{color:var(--muted)}
         </div>
         <div class="notice" id="heroNotice" role="status" aria-live="polite"></div>
         <div class="paste-box" id="pasteBox">
-          <p><b style="color:var(--ink)">Use your own MartLLM key.</b> Paste it here and it stays in this browser tab only — it is never sent to us or stored on a server. Renders are billed to your MartLLM balance at the model price plus the 20% studio fee.</p>
+          <p><b style="color:var(--ink)">Use your own MartLLM key.</b> Paste it here and it stays in this browser tab only — it is never sent to us or stored on a server. Renders are billed to your MartLLM balance at the model price plus the 10% studio fee.</p>
           <div class="paste-row">
             <input type="password" id="pasteKey" placeholder="Paste your MartLLM key" autocomplete="off" aria-label="Your MartLLM key">
             <button class="btn btn-gold" id="pasteSave">Use this key</button>
@@ -570,13 +570,13 @@ footer b{color:var(--muted)}
           <div class="estimator">
             <div class="est-rows">
               <div class="row"><span id="estModelLabel">Model price · 10 sec at 1080p Full HD</span><b id="estModel">$1.511</b></div>
-              <div class="row"><span>Studio fee · 20%</span><b id="estFee">$0.302</b></div>
+              <div class="row"><span>Studio fee · 10%</span><b id="estFee">$0.302</b></div>
             </div>
             <div class="est-total">
               <span class="t-label">Estimated total</span>
               <span class="t-price" id="estTotal">$1.81</span>
             </div>
-            <p class="est-note">MartLLM model price + 20% studio fee, billed to your MartLLM balance. Model prices move on the MartLLM marketplace, so this is an estimate — run the free quote check for the current figure before you render. A render that fails costs nothing.</p>
+            <p class="est-note">MartLLM model price + 10% studio fee, billed to your MartLLM balance. Model prices move on the MartLLM marketplace, so this is an estimate — run the free quote check for the current figure before you render. A render that fails costs nothing.</p>
             <div class="quote-result" id="quoteResult" role="status"></div>
           </div>
           <div class="actions">
@@ -659,25 +659,26 @@ footer b{color:var(--muted)}
       <div class="sec-head">
         <span class="eyebrow">Pricing</span>
         <h2>Per second. <span class="serif">Nothing hidden.</span></h2>
-        <p>Every render is the MartLLM model price plus a 20% studio fee, billed to your own MartLLM balance. No subscription, no credits bundle, no charge when a render fails. The per-second figures below are recent low offers checked 18 Dec 2026 and move with the MartLLM marketplace — the free quote check confirms the figure before you commit.</p>
+        <p>Every render is the MartLLM model price plus a 10% studio fee, billed to your own MartLLM balance. No subscription, no credits bundle, no charge when a render fails. The per-second figures below are recent low offers checked 20 Dec 2026 and move with the MartLLM marketplace — the free quote check confirms the figure before you commit.</p>
       </div>
       <div class="steps">
         <div class="step-card reveal">
           <div class="num">480p</div>
-          <h3>Draft · from $0.04 / sec</h3><p style="font-size:12.5px;color:var(--faint);margin:-4px 0 8px">Recent low offer · moves with the marketplace</p>
-          <p>Fast drafts and story placements. A 10-second clip lands near $0.40 with the studio fee included.</p>
+          <h3>Draft · from $0.035 / sec</h3><p style="font-size:12.5px;color:var(--faint);margin:-4px 0 8px">Recent low offer · moves with the marketplace</p>
+          <p>Fast drafts and story placements. A 10-second clip lands near $0.35 with the studio fee included.</p>
         </div>
         <div class="step-card reveal">
           <div class="num">720p</div>
-          <h3>HD · from $0.09 / sec</h3><p style="font-size:12.5px;color:var(--faint);margin:-4px 0 8px">Recent low offer · moves with the marketplace</p>
-          <p>The everyday studio standard for vertical social clips. Ten seconds lands near $0.91, fee included.</p>
+          <h3>HD · from $0.083 / sec</h3><p style="font-size:12.5px;color:var(--faint);margin:-4px 0 8px">Recent low offer · moves with the marketplace</p>
+          <p>The everyday studio standard for vertical social clips. Ten seconds lands near $0.83, fee included.</p>
         </div>
         <div class="step-card reveal">
           <div class="num">1080p</div>
-          <h3>Full HD · from $0.18 / sec</h3><p style="font-size:12.5px;color:var(--faint);margin:-4px 0 8px">Recent low offer · moves with the marketplace</p>
-          <p>The studio default. Full-frame finish for product pages and launch posts. Ten seconds lands near $1.81, fee included.</p>
+          <h3>Full HD · from $0.166 / sec</h3><p style="font-size:12.5px;color:var(--faint);margin:-4px 0 8px">Recent low offer · moves with the marketplace</p>
+          <p>The studio default. Full-frame finish for product pages and launch posts. Ten seconds lands near $1.66, fee included.</p>
         </div>
       </div>
+      <p style="margin-top:18px;color:var(--muted);font-size:14px">For context, comparable 1080p text-to-video APIs were listed around $0.24/sec in Dec 2026 (e.g. Luma Ray3.2), usually behind a subscription or developer API. MotionForge is pay-per-render from your MartLLM balance, with the full price shown before anything renders — and a failed render costs nothing.</p>
     </section>
 
     <section id="faq">
@@ -692,7 +693,7 @@ footer b{color:var(--muted)}
         </details>
         <details>
           <summary>How am I charged?</summary>
-          <p>Connect your MartLLM account and set your own spending allowance there. Each render bills your MartLLM balance at the model price plus the 20% studio fee, for the exact seconds and resolution you chose. The free quote check shows the model price, the 20% studio fee and the total first; nothing renders until you confirm.</p>
+          <p>Connect your MartLLM account and set your own spending allowance there. Each render bills your MartLLM balance at the model price plus the 10% studio fee, for the exact seconds and resolution you chose. The free quote check shows the model price, the 10% studio fee and the total first; nothing renders until you confirm.</p>
         </details>
         <details>
           <summary>What if a render fails?</summary>
@@ -715,7 +716,7 @@ footer b{color:var(--muted)}
   <div class="wrap footer-in">
     <div class="f-brand">
       <b>MotionForge Studio</b>
-      <p style="margin-top:8px">A cinematic clip studio for sellers, creators and small brands. Renders run on the HappyWan reference-to-video model through MartLLM, billed to your MartLLM balance at the model price plus a 20% studio fee.</p>
+      <p style="margin-top:8px">A cinematic clip studio for sellers, creators and small brands. Renders run on the HappyWan reference-to-video model through MartLLM, billed to your MartLLM balance at the model price plus a 10% studio fee.</p>
     </div>
     <div>
       <p><a href="#studio">Studio</a> · <a href="#pricing">Pricing</a> · <a href="#faq">Questions</a></p>
@@ -729,7 +730,7 @@ footer b{color:var(--muted)}
     <h3 id="confirmTitle">Render this clip?</h3>
     <p id="confirmSummary">10 seconds at 1080p Full HD, 9:16 frame, with sound.</p>
     <div class="m-price" id="confirmPrice">$1.81</div>
-    <p class="m-sub" id="confirmSub">Estimated total — MartLLM model price + 20% studio fee, billed to your MartLLM balance. If the render fails, you are not charged.</p>
+    <p class="m-sub" id="confirmSub">Estimated total — MartLLM model price + 10% studio fee, billed to your MartLLM balance. If the render fails, you are not charged.</p>
     <div class="m-actions">
       <button class="btn" id="confirmCancel">Keep editing</button>
       <button class="btn btn-gold" id="confirmGo">Render now</button>
@@ -742,12 +743,12 @@ footer b{color:var(--muted)}
 
 /* ================================================================
    CONFIG — MotionForge Studio is registered with MartLLM at a
-   20% app fee; clientId below is the issued public app id.
+   10% app fee; clientId below is the issued public app id.
    The paste-your-own-key path remains as a fallback.
    ================================================================ */
 const CONFIG = {
   clientId: "4dc7eaf6-de64-4a65-8d15-fe99d7a1dd99",
-  feeMultiplier: 1.20,
+  feeMultiplier: 1.10,
   model: "alibaba/happy-wan/reference-to-video",
   authUrl: "https://martllm.com/auth",
   keyExchangeUrl: "https://martllm.com/api/v1/auth/keys",
@@ -1160,11 +1161,11 @@ async function runQuote() {
       const q = quoteBreakdown(quotedTotal);
       state.quote = { model: q.model, fee: q.fee, total: q.total, source: "live", at: Date.now() };
       box.innerHTML = "Live quote, studio fee included: <b>" + money(q.total) + "</b> total for " + state.duration + " sec at " + state.resolution +
-        " " + RES_LABELS[state.resolution] + ". Breakdown: model price <b>" + money3(q.model) + "</b> + 20% studio fee <b>" + money3(q.fee) +
+        " " + RES_LABELS[state.resolution] + ". Breakdown: model price <b>" + money3(q.model) + "</b> + 10% studio fee <b>" + money3(q.fee) +
         "</b> = <b>" + money3(q.total) + "</b>. This live quote holds for 2 minutes; marketplace prices move, and the final charge follows the live price at render time.";
     } else {
       state.quote = { model: est.model, fee: est.fee, total: est.total, source: "estimate", at: Date.now() };
-      box.innerHTML = "Quote check passed — MartLLM accepted the setup. Estimated model price <b>" + money3(est.model) + "</b> + 20% studio fee <b>" +
+      box.innerHTML = "Quote check passed — MartLLM accepted the setup. Estimated model price <b>" + money3(est.model) + "</b> + 10% studio fee <b>" +
         money3(est.fee) + "</b> = <b>" + money(est.total) + "</b> estimated total, held for 2 minutes. The final charge follows the live marketplace price at render time.";
     }
     box.className = "quote-result show";
@@ -1407,9 +1408,9 @@ function openConfirm() {
     state.ratio.id + " frame, " + (state.audio ? "with sound." : "silent.");
   $("confirmPrice").textContent = money(total);
   $("confirmSub").textContent = (quote && quote.source === "live"
-    ? "Live quote, studio fee included — model price " + money3(quote.model) + " + 20% studio fee " + money3(quote.fee) + " = " + money3(quote.total) + " (quote held 2 minutes)"
+    ? "Live quote, studio fee included — model price " + money3(quote.model) + " + 10% studio fee " + money3(quote.fee) + " = " + money3(quote.total) + " (quote held 2 minutes)"
     : quote
-      ? "Quoted estimate — model price " + money3(quote.model) + " + 20% studio fee " + money3(quote.fee) + " (held 2 minutes)"
+      ? "Quoted estimate — model price " + money3(quote.model) + " + 10% studio fee " + money3(quote.fee) + " (held 2 minutes)"
       : "Estimated total") +
     " — billed to your MartLLM balance at the live marketplace price. If the render fails, you are not charged.";
   confirmTrigger = document.activeElement && document.activeElement !== document.body ? document.activeElement : $("generateBtn");
